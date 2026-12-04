@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A friend challenged you · Elemental Fluffs</title>
+<meta name="description" content="Same jar, same start. Can you beat your friend's score in Elemental Fluffs?">
+<meta property="og:title" content="A friend challenged you in Elemental Fluffs">
+<meta property="og:description" content="Same jar, same start. Can you beat their score?">
+<meta property="og:image" content="https://sukoonlabs.github.io/elemental-fluffs.png">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root { --bg: #f4f0fb; --panel: #fff; --ink: #2a2140; --soft: #6b6283; --accent: #7b4bd6; --on-accent: #fff; --fire: #ec5b2b; --water: #2f85c9; --line: #e4dcf3; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17122a; --panel: #211a3b; --ink: #f3eeff; --soft: #b7acd3; --accent: #b391ff; --on-accent: #17122a; --line: #3a3160; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; padding: 32px 20px; text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(42, 33, 64, .18); }
+  .word { margin: 16px 0 0; font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .word span:first-child { color: var(--fire); } .word span:last-child { color: var(--water); }
+  .card { margin: 24px 0 0; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+  .lead { margin: 0; color: var(--soft); }
+  .score { margin: 4px 0; font-size: 44px; font-weight: 800; letter-spacing: -.01em; }
+  .mode { margin: 0; color: var(--soft); font-size: 15px; }
+  .btn { display: block; margin: 20px 0 0; padding: 14px 20px; min-height: 52px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 19px; text-decoration: none; }
+  .alt { display: block; margin: 10px 0 0; padding: 12px; color: var(--accent); font-weight: 600; }
+  .note { margin: 18px 0 0; color: var(--soft); font-size: 14px; }
+  footer { margin: 28px 0 0; font-size: 13px; color: var(--soft); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../elemental-fluffs.png" alt="">
+  <h1 class="word"><span>Elemental</span> <span>Fluffs</span></h1>
+  <div class="card">
+    <p class="lead" id="lead">A friend challenged you</p>
+    <p class="score" id="score" hidden></p>
+    <p class="mode" id="mode">Same jar, same start. Can you beat their score?</p>
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.sukoonlabs.elementalfluffs">Get Elemental Fluffs</a>
+    <a class="alt" id="store" href="https://play.google.com/store/apps/details?id=com.sukoonlabs.elementalfluffs" hidden>Don't have the game? Get it on Google Play</a>
+    <p class="note" id="note" hidden>New to the game? Install it, then come back and tap Play the challenge.</p>
+  </div>
+  <footer><a href="../">Sukoon Labs</a> · <a href="privacy">Privacy Policy</a></footer>
+</main>
+<script>
+  // Same checks as the app (src/features/game/challenge.ts): the link comes from anyone, so anything
+  // odd falls back to the plain store page.
+  (function () {
+    var PKG = 'com.sukoonlabs.elementalfluffs';
+    var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+    var q = new URLSearchParams(location.search);
+    var whole = function (v, max) { return v && /^\d{1,10}$/.test(v) && Number(v) <= max ? Number(v) : null; };
+    var seed = whole(q.get('seed'), 4294967295);
+    var beat = whole(q.get('beat'), 99999999);
+    var d = ['easy', 'normal', 'hard'].indexOf(q.get('d')) >= 0 ? q.get('d') : null;
+    if (seed === null || !beat || !d) return;
+
+    var label = { easy: 'Easy', normal: 'Normal', hard: 'Hard' }[d];
+    document.getElementById('lead').textContent = 'A friend scored';
+    var score = document.getElementById('score');
+    score.textContent = beat.toLocaleString();
+    score.hidden = false;
+    document.getElementById('mode').textContent = 'Endless · ' + label + '. Same jar, same start. Can you beat it?';
+    document.title = 'Beat ' + beat.toLocaleString() + ' · Elemental Fluffs';
+
+    var query = 'mode=challenge&seed=' + seed + '&beat=' + beat + '&d=' + d;
+    var play = document.getElementById('play');
+    play.textContent = 'Play the challenge';
+    if (/android/i.test(navigator.userAgent)) {
+      // Opens the game when it is installed; otherwise Android follows the fallback to the store.
+      play.href = 'intent:///play?' + query + '#Intent;scheme=elementalfluffs;package=' + PKG +
+        ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+    } else {
+      play.href = 'elementalfluffs:///play?' + query;
+    }
+    document.getElementById('store').hidden = false;
+    document.getElementById('note').hidden = false;
+  })();
+</script>
+</body>
+</html>
