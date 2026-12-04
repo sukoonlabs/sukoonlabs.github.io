@@ -66,7 +66,10 @@
     document.getElementById('mode').textContent = 'Endless · ' + label + '. Same jar, same start. Can you beat it?';
     document.title = 'Beat ' + beat.toLocaleString() + ' · Elemental Fluffs';
 
-    var query = 'mode=challenge&seed=' + seed + '&beat=' + beat + '&d=' + d;
+    // The friend's pace (score every 10 drops) for the in-game race bars; the app checks it too.
+    var pace = q.get('p');
+    var query = 'mode=challenge&seed=' + seed + '&beat=' + beat + '&d=' + d +
+      (pace && /^[0-9a-z]{1,6}(\.[0-9a-z]{1,6}){0,199}$/.test(pace) ? '&p=' + pace : '');
     var play = document.getElementById('play');
     play.textContent = 'Play the challenge';
     if (/android/i.test(navigator.userAgent)) {
