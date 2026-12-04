@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sukoonlabs.elementalfluffs",
+      "sha256_cert_fingerprints": [
+        "EB:A1:B4:F5:5F:65:E1:85:F5:24:DD:04:67:E2:F5:E5:FC:EC:27:5F:16:02:42:E2:CD:33:04:32:CB:4A:C2:FB"
+      ]
+    }
+  }
+]
