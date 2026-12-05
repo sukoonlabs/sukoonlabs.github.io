@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sukoonlabs.elementalfluffs",
+      "sha256_cert_fingerprints": [
+        "EB:A1:B4:F5:5F:65:E1:85:F5:24:DD:04:67:E2:F5:E5:FC:EC:27:5F:16:02:42:E2:CD:33:04:32:CB:4A:C2:FB",
+        "6E:6B:84:AE:D2:DC:B1:FC:C7:B4:8E:10:C0:97:02:54:01:34:D6:0D:B4:41:9D:5E:4A:CD:55:14:5A:5C:5D:80",
+        "4A:04:52:6D:DA:39:D8:D0:CC:ED:A7:F1:67:19:B3:DE:52:9E:EA:4E:A2:D6:E7:09:C0:99:C8:D5:16:3F:F7:60",
+        "54:06:03:E9:E4:8F:2D:66:8D:30:8E:F0:22:AB:8B:DE:EF:A8:F3:A8:33:04:7D:26:FF:E8:B4:F8:05:2A:8A:CE"
+      ]
+    }
+  }
+]
