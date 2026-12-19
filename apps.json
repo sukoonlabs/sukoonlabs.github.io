@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-20",
+  "updated": "2026-12-19",
   "studio": {
     "name": "Sukoon Labs",
     "website": "https://sukoonlabs.github.io"
@@ -28,6 +28,17 @@
       "icon": "https://sukoonlabs.github.io/elemental-fluffs.png",
       "status": "coming_soon",
       "order": 2,
+      "ios": null,
+      "android": null
+    },
+    {
+      "id": "blobnova",
+      "name": "Blobnova",
+      "tagline": "Pop jelly blobs in big chain reactions. 300 stages, festivals and friend challenges.",
+      "category": "Puzzle",
+      "icon": "https://sukoonlabs.github.io/blobnova.png",
+      "status": "coming_soon",
+      "order": 3,
       "ios": null,
       "android": null
     }
