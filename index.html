@@ -104,6 +104,7 @@
   .app::before { content: ""; position: absolute; inset: auto -20% -55% 35%; height: 120%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 32%, transparent), transparent); z-index: -1; transition: transform 1.2s var(--ease); }
   .app:hover::before { transform: translateY(-6%) scale(1.06); }
   .app.fluffs { --tint: #B48CF0; }
+  .app.blobnova { --tint: #FF8FB8; }
   .app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
   .app-id img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 22px -8px rgba(0,0,0,.35); }
   .app h3 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
@@ -269,6 +270,20 @@
           </div>
           <div class="stage"><div class="phone" data-tilt><img src="img/elemental-fluffs-screen.jpg" alt="Elemental Fluffs home screen with three fluffs in a glass jar" loading="lazy" width="360" height="720"></div></div>
         </article>
+
+        <article class="app blobnova reveal">
+          <div>
+            <div class="app-id">
+              <img src="blobnova.png" alt="" width="72" height="72">
+              <div><h3>Blobnova</h3><span class="tag">Chain Reaction · Puzzle</span></div>
+            </div>
+            <p class="desc">Tap once and watch a whole screen of jelly blobs burst in a chain reaction. Collect cute blobs, power up and pop your way through 20 dreamy worlds.</p>
+            <ul class="facts"><li>300 stages</li><li>36 blobs to collect</li><li>Festival events</li><li>Friend challenges</li></ul>
+            <div class="actions"><span class="badge"><i></i>Coming soon to Google Play</span></div>
+            <p class="legal"><a href="blobnova/privacy">Privacy policy</a> · <a href="blobnova/terms">Terms of use</a> · <a href="blobnova/delete">Delete your data</a></p>
+          </div>
+          <div class="stage"><div class="phone" data-tilt><img src="img/blobnova-screen.jpg" alt="Blobnova home screen with the orange blob and its friends" loading="lazy" width="360" height="720"></div></div>
+        </article>
       </div>
     </div>
   </section>
@@ -322,6 +337,7 @@
     </div>
     <div><h4>One Line Draw</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.sukoonlabs.onelinedraw">Google Play</a></li><li><a href="privacy">Privacy policy</a></li></ul></div>
     <div><h4>Elemental Fluffs</h4><ul><li><a href="elemental-fluffs/privacy">Privacy policy</a></li><li><a href="elemental-fluffs/terms">Terms of use</a></li><li><a href="elemental-fluffs/delete">Delete your data</a></li></ul></div>
+    <div><h4>Blobnova</h4><ul><li><a href="blobnova/privacy">Privacy policy</a></li><li><a href="blobnova/terms">Terms of use</a></li><li><a href="blobnova/delete">Delete your data</a></li></ul></div>
     <div><h4>Studio</h4><ul><li><a href="mailto:sukoonlabsdev@gmail.com">Contact</a></li><li><a href="#principles">How we build</a></li></ul></div>
   </div>
 </footer>
