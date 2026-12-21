@@ -26,10 +26,13 @@
       "tagline": "Drop, merge and fuse fluffy elements in a cozy glass jar.",
       "category": "Puzzle",
       "icon": "https://sukoonlabs.github.io/elemental-fluffs.png",
-      "status": "coming_soon",
+      "status": "live",
       "order": 2,
       "ios": null,
-      "android": null
+      "android": {
+        "package": "com.sukoonlabs.elementalfluffs",
+        "url": "https://play.google.com/store/apps/details?id=com.sukoonlabs.elementalfluffs"
+      }
     },
     {
       "id": "blobnova",
@@ -40,7 +43,10 @@
       "status": "coming_soon",
       "order": 3,
       "ios": null,
-      "android": null
+      "android": {
+        "package": "com.sukoonlabs.blobnova",
+        "url": "https://play.google.com/store/apps/details?id=com.sukoonlabs.blobnova"
+      }
     }
   ]
 }
